@@ -4,7 +4,7 @@ import { USERS, PASSWORD } from '../data/users';
 // Os testes de login precisam começar deslogados
 test.use({ storageState: { cookies: [], origins: [] } });
 
-test('standard user can log in', async ({ page, loginPage, inventoryPage }) => {
+test('standard user can log in', { tag: '@smoke' }, async ({ page, loginPage, inventoryPage }) => {
   await loginPage.goto();
   await loginPage.login(USERS.standard, PASSWORD);
 
@@ -45,7 +45,7 @@ const invalidLogins = [
 ];
 
 for (const c of invalidLogins) {
-  test(`login fails: ${c.title}`, async ({ page, loginPage }) => {
+    test(`login fails: ${c.title}`, { tag: '@regression' }, async ({ page, loginPage }) => {
     await loginPage.goto();
     await loginPage.login(c.user, c.pass);
 

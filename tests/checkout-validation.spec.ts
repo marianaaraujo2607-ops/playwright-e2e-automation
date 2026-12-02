@@ -8,8 +8,7 @@ const invalidCheckouts = [
 ];
 
 for (const c of invalidCheckouts) {
-  test(`checkout validation: ${c.title}`, async ({ page, checkoutPage }) => {
-    await page.goto('/checkout-step-one.html');
+    test(`checkout validation: ${c.title}`, { tag: '@regression' }, async ({ page, checkoutPage }) => {
     await checkoutPage.fillInfo(c.first, c.last, c.zip);
     await checkoutPage.continue();
 

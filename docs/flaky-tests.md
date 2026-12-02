@@ -10,4 +10,4 @@
 3. A flaky test is never silenced without an open issue linked in the test.
 
 ## Findings
-- `performance_glitch_user`: the login is slow on purpose. The URL assertion after login uses a 15 s timeout instead of a fixed wait.
+- `performance_glitch_user`: login takes ~6 s on purpose. The first nightly run on CI caught it as flaky: the URL assertion had a 15 s timeout, but the next `toHaveText` on the inventory title kept the default 5 s while the page content rendered late. Fix: a single 15 s timeout on the assertion that depends on the slow page, then the URL check. No fixed waits.

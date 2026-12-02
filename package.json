@@ -3,7 +3,14 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+   "test": "playwright test",
+   "test:chromium": "playwright test --project=chromium",
+   "test:smoke": "playwright test --project=chromium --grep @smoke",
+   "test:ui": "playwright test --project=chromium --ui",
+   "report": "playwright show-report",
+    "summary": "node scripts/summarize-results.mjs"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/marianaaraujo2607-ops/playwright-e2e-automation.git"

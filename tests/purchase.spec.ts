@@ -8,7 +8,7 @@ test.use({ storageState: { cookies: [], origins: [] } });
 const toCents = (text: string) =>
   Math.round(Number(text.replace(/[^0-9.]/g, '')) * 100);
 
-test('user completes a purchase end to end', async ({
+test('user completes a purchase end to end', { tag: '@smoke' }, async ({
   page,
   loginPage,
   inventoryPage,

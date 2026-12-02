@@ -4,7 +4,7 @@ import { USERS, PASSWORD } from '../data/users';
 // Este usuário precisa fazer login pela tela, então começa deslogado
 test.use({ storageState: { cookies: [], origins: [] } });
 
-test('problem_user: each product shows its own image', async ({ loginPage, inventoryPage }) => {
+test('problem_user: each product shows its own image', { tag: '@regression' }, async ({ loginPage, inventoryPage }) => {
   // Bug conhecido: o site mostra a mesma imagem em todos os produtos.
   // Marcado como "falha esperada" até o site ser corrigido.
   test.fail(true, 'Known site bug: problem_user sees the same image on every product');

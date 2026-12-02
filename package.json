@@ -1,0 +1,22 @@
+{
+  "name": "playwright-e2e-automation",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marianaaraujo2607-ops/playwright-e2e-automation.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/marianaaraujo2607-ops/playwright-e2e-automation/issues"
+  },
+  "homepage": "https://github.com/marianaaraujo2607-ops/playwright-e2e-automation#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11"
+  }
+}

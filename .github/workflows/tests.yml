@@ -26,6 +26,9 @@ jobs:
       - run: npx playwright install --with-deps
 
       - run: npx playwright test
+      - name: Summarize results
+        if: ${{ !cancelled() }}
+        run: node scripts/summarize-results.mjs
 
       - name: Upload report
         if: ${{ !cancelled() }}
